@@ -1,0 +1,24 @@
+{
+  "name": "projeto-clima",
+  "version": "1.0.0",
+  "description": "Um app de previsão do tempo com Open-Meteo",
+  "main": "assets/js/main.js",
+  "type": "module",
+  "scripts": {
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "keywords": [
+    "clima",
+    "api",
+    "open-meteo"
+  ],
+  "author": "Gabriel Messias",
+  "license": "ISC",
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom"
+  }
+}

@@ -1,0 +1,3 @@
+# Ignorar Qodo e dependências do Node
+.qodo/
+node_modules/
