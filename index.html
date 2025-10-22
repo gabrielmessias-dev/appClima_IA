@@ -1,27 +1,49 @@
 <!DOCTYPE html>
 <html lang="pt-br">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Previsão do Tempo</title>
-  <link rel="stylesheet" href="./assets/css/style.css">
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>São Pedro Vibes</title>
 
-  <div class="container">
-    <h1>Previsão do Tempo</h1>
-    
-    <form id="clima-form">
-      <label for="cidade-input" style="text-align: left;">Digite o nome da cidade:</label>
-      <input type="text" id="cidade-input" placeholder="Ex: Salvador" required>
-      <button type="submit">Buscar Clima</button>
-    </form>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-    <div id="resultado-clima">
-      <p>Digite uma cidade para ver o clima.</p>
+    <link rel="stylesheet" href="./assets/css/style.css" />
+  </head>
+  <body>
+    <div id="app-container">
+      <header class="app-header">
+        <h1 id="app-title">Previsão do Tempo</h1>
+      </header>
+
+      <main class="container">
+        <form id="clima-form">
+          <label for="cidade-input">Digite o nome da cidade:</label>
+
+          <div class="input-container">
+            <input
+              type="text"
+              id="cidade-input"
+              placeholder="Ex: Salvador, Londres"
+              required
+              autocomplete="off"
+            />
+
+            <div id="sugestoes-cidades"></div>
+          </div>
+
+          <button type="submit">Buscar Clima</button>
+        </form>
+
+        <div id="resultado-clima">
+          <p>Digite uma cidade para ver o clima.</p>
+        </div>
+      </main>
     </div>
-  </div>
-  <script type="module" src="./assets/js/main.js"></script>
-</body>
+    <script type="module" src="./assets/js/main.js"></script>
+  </body>
 </html>
-
