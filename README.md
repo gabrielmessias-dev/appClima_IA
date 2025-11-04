@@ -1,134 +1,139 @@
-# ☀️ App de Previsão do Tempo (Open-Meteo)
+# ☀️ São Pedro Vibes (App de Clima)
 
-Um aplicativo web simples, mas robusto, para consultar o clima atual de qualquer cidade.  
-O projeto utiliza a **API gratuita do Open-Meteo** e foi desenvolvido com **JavaScript puro (ES Modules)**,  
-focado em **boas práticas de separação de responsabilidades** e **testes automatizados com Jest**.
+Um aplicativo web moderno, robusto e responsivo para consultar o clima atual e a previsão para os próximos 7 dias em qualquer cidade do mundo.
+
+O projeto utiliza a **API gratuita do Open-Meteo** e foi desenvolvido com **JavaScript puro (ES Modules)**, focado em **boas práticas de separação de responsabilidades**, **performance com cache inteligente** e uma **interface de utilizador dinâmica**.
+
+![Preview do São Pedro Vibes](https://i.imgur.com/FBvaDem.png)  
+
+![Preview do São Pedro Vibes](https://i.imgur.com/6OOWIg9.png) 
 
 ---
 
 ## 🚀 Tecnologias Utilizadas
 
-- **HTML5** → Estrutura semântica da página.  
-- **CSS3** → Estilização (arquivo: `assets/css/style.css`).  
-- **JavaScript (ES Modules)** → Lógica principal da aplicação, com `import`/`export`.  
-- **APIs (Open-Meteo)**:
-  - *Geocoding API*: converte nomes de cidades em coordenadas (latitude/longitude).  
-  - *Forecast API*: obtém os dados do clima a partir das coordenadas.  
-- **Node.js + Jest** → Suíte de testes automatizados.
+- **HTML5** → Estrutura semântica da página, otimizada para o card principal.  
+- **CSS3** → Estilização moderna (efeito *Glassmorphism*), layout com Flexbox e fundos dinâmicos.  
+- **JavaScript (ES Modules)** → Lógica principal da aplicação, manipulação do DOM e gestão de estado.  
+- **APIs (Open-Meteo)**:  
+  - *Geocoding API*: Sugestões e conversão de nomes de cidades em coordenadas.  
+  - *Forecast API*: Dados de clima atual e previsão de 7 dias.  
+- **Node.js + Jest** → Suíte de testes automatizados para a lógica de negócios.
 
 ---
 
 ## ✨ Funcionalidades
 
-✅ **Busca Dinâmica:** digite o nome de qualquer cidade e veja o clima atual.  
-✅ **Tradução de Clima:** converte códigos WMO (ex: `3`) em descrições amigáveis (ex: “Nublado”).  
-✅ **Feedback ao Usuário:** mensagens de “carregando…” e erros tratadas com clareza.  
-✅ **Tratamento de Erros:** suporte a entradas inválidas e falhas de rede.
+### ✅ Interface Dinâmica e Moderna
+- Fundo muda automaticamente conforme o clima (Sol, Chuva, Neve, Nublado, Noite).  
+- Ícones de emoji (☀️, 🌧️, ❄️, 🌙) refletem o clima atual.  
+- Layout em “card” com efeito de vidro fosco (*Glassmorphism*).
+
+### ✅ Busca Inteligente com Sugestões (Autocomplete)
+- Sugestões aparecem conforme o usuário digita (após 3 caracteres).  
+- Uso de *debounce* para otimizar chamadas à API.
+
+### ✅ Dados Detalhados e Previsão de 7 Dias
+- Exibe Temperatura, Condição, Umidade e Vento atuais.  
+- Mostra previsão semanal com temperaturas mínimas e máximas.
+
+### ✅ Cache Inteligente e Modo Offline
+- Dados armazenados no `localStorage` por 15 minutos.  
+- Cache usado para reduzir chamadas de API.  
+- Funciona mesmo offline, exibindo os últimos dados.
+
+### ✅ Feedback Claro ao Usuário
+- Mensagens visuais para “carregando...”, “erro” e “offline”.
+
+### ✅ Tratamento de Erros Robusto
+- Suporte a entradas inválidas e falhas de rede.
 
 ---
 
 ## 📁 Estrutura do Projeto
 
-O projeto segue o princípio de **Separation of Concerns**, o que facilita a manutenção, testes e escalabilidade.  
-Usamos uma analogia divertida de um restaurante 🍽️:
+Segue o princípio de **Separation of Concerns (SoC)** para facilitar manutenção e testes.
 
+```
 📦 raiz do projeto
-┣ 📂 assets
-┃ ┣ 📂 css
-┃ ┃ ┗ 📄 style.css
-┃ ┗ 📂 js
-┃ ┣ 📄 clima.js ← O “Cozinheiro”: lógica pura (fetch, tradução, tratamento de dados)
-┃ ┗ 📄 main.js ← O “Garçom”: conecta o HTML à lógica, escuta eventos e atualiza a tela
-┣ 📂 tests
-┃ ┗ 📄 clima.test.js ← O “Inspetor de Qualidade”: garante que o cozinheiro trabalha direito 😄
-┗ 📄 index.html
+ ┣ 📂 assets
+ ┃ ┣ 📂 css
+ ┃ ┃ ┗ 📄 style.css ← “Arquiteto”: aparência do restaurante
+ ┃ ┗ 📂 js
+ ┃ ┃ ┣ 📄 clima.js ← “Cozinheiro”: busca APIs, cache e traduz dados
+ ┃ ┃ ┗ 📄 main.js ← “Garçom”: conecta o HTML, escuta eventos e atualiza tela
+ ┣ 📂 tests
+ ┃ ┗ 📄 clima.test.js ← “Inspetor de Qualidade”: garante a lógica correta
+ ┗ 📄 index.html ← “Planta Baixa” do restaurante
+```
 
 ---
 
 ## 🧪 Testes Automatizados
 
-Uma parte essencial deste projeto foi **garantir a corretude da lógica de negócios** usando o **Jest**.
-
-**O que é testado?**
-
 ### 🔹 Testes de Unidade
-- Função `traduzirCodigoClima`:  
-  Garante que códigos WMO sejam traduzidos corretamente, inclusive casos desconhecidos.
+- `traduzirCodigoClima`: traduz corretamente códigos WMO, incluindo desconhecidos.
 
 ### 🔹 Testes de Integração
-- Função `obterClima`:  
-  Valida os fluxos principais de sucesso e falha.  
-  O `fetch` foi **mockado** para simular respostas das APIs sem depender da internet.
+- `obterClima`: valida fluxos de sucesso e falha com *fetch mockado*.
 
 ### 🧱 Cenários de Erro Testados
-- ✅ Cidade válida → fluxo “feliz”.  
-- ❌ Cidade inexistente → API de geocodificação retorna vazio.  
-- ⚠️ Falha de rede nas APIs → erros tratados com mensagens claras ao usuário.
+- ✅ Cidade válida → fluxo normal.  
+- ❌ Cidade inexistente → retorna erro.  
+- ⚠️ Falha de rede → mensagens claras ao usuário.
 
 ---
 
 ## 🛠️ Como Executar o Projeto
 
-Você precisará do **Node.js** instalado para rodar os testes.
-
 ### 1️⃣ Rodando o Aplicativo (no Navegador)
 
-Clone o repositório e acesse a pasta:
-
-```
+```bash
 git clone https://github.com/gabrielmessias-dev/appClima_IA.git
 ```
-Abra o arquivo index.html no seu navegador.
+Abra o arquivo `index.html` no navegador.
 
-💡 Dica: Use a extensão Live Server no VS Code.
-Como o projeto usa ES Modules, abrir o arquivo direto (file:///...) pode gerar erros de CORS/MIME type.
-O Live Server resolve isso automaticamente.
+💡 **Dica:** Use a extensão **Live Server** no VS Code para evitar erros de CORS/MIME Type ao usar ES Modules.
 
-2️⃣ Rodando os Testes (no Terminal)
-Abra um terminal na raiz do projeto e instale as dependências:
+### 2️⃣ Rodando os Testes
 
-```
+```bash
 npm install
-```
-Execute a suíte de testes:
-
-```
 npm test
 ```
 
-Você deverá ver uma saída semelhante a esta:
-
+Saída esperada:
 ```
 PASS  tests/clima.test.js
-  Testes de Unidade: traduzirCodigoClima
-    √ deve traduzir o código 0 para "Céu limpo"
-    √ deve traduzir o código 61 para "Chuva leve"
-    √ deve traduzir um código desconhecido 999 para "Condição desconhecida"
-  Testes de Integração: obterClima
-    √ deve retornar os dados do clima para uma cidade válida
-    √ deve retornar um erro se a cidade não for encontrada
-    √ deve retornar um erro se a API de Geocodificação falhar
-    √ deve retornar um erro se a API de Clima falhar
-
-Test Suites: 1 passed, 1 total
-Tests:       7 passed, 7 total
+Testes de Unidade: traduzirCodigoClima
+  √ deve traduzir o código 0 para "Céu limpo"
+  √ deve traduzir o código 61 para "Chuva leve"
+  √ deve traduzir código 999 para "Condição desconhecida"
+Testes de Integração: obterClima
+  √ deve retornar dados de clima válidos
+  √ deve retornar erro se cidade não for encontrada
+  √ deve lidar com falha na API
 ```
 
-📚 Conceitos Aplicados
-Separação de responsabilidades (SoC)
+---
 
-Boas práticas de modularização
+## 📚 Conceitos Aplicados
 
-Mock de APIs em testes
+- **Separação de Responsabilidades (SoC)**  
+- **ES Modules (`import`/`export`)**  
+- **Promises e `async/await`**  
+- **Manipulação do DOM Dinâmica**  
+- **Cache com `localStorage`**  
+- **Debounce para Autocomplete**  
+- **Testes Unitários e de Integração (Jest)**  
+- **Mock de APIs**  
+- **Design Responsivo com Flexbox**
 
-Promises e async/await
+---
 
-Manipulação dinâmica do DOM
+## 🧑‍💻 Autor
 
-Feedback visual para o usuário
-
-🧑‍💻 Autor
-Gabriel Messias
-Desenvolvedor Javascript FullStack
+**Gabriel Messias**  
+Desenvolvedor JavaScript Full Stack  
 
 Feito com ☕, paciência e paixão por código.
